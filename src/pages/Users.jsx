@@ -181,7 +181,7 @@ export function Users() {
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard
           title="Total Users"
           value={`${metrics.total} accounts`}
@@ -220,7 +220,7 @@ export function Users() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3 transition-colors">
+      <div className="neu-card p-4 rounded-3xl space-y-3 transition-colors">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           <div className="w-full md:w-72">
             <SearchInput
@@ -242,7 +242,7 @@ export function Users() {
                   setRoleFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="neu-input text-slate-900 dark:text-slate-100 rounded-xl text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
               >
                 <option value="All">All Roles</option>
                 {roles.map((r) => (
@@ -261,7 +261,7 @@ export function Users() {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="neu-input text-slate-900 dark:text-slate-100 rounded-xl text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
               >
                 <option value="All">All Statuses</option>
                 <option value="Active">Active</option>
@@ -273,11 +273,11 @@ export function Users() {
       </div>
 
       {/* Users Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden transition-colors">
+      <div className="neu-card rounded-3xl overflow-hidden transition-colors">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="responsive-table w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <tr className="border-b neu-divider text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-4">User</th>
                 <th className="py-3 px-4">Role</th>
                 <th className="py-3 px-4">Department</th>
@@ -286,10 +286,10 @@ export function Users() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+            <tbody className="divide-y divide-slate-200/60 dark:divide-white/5 text-xs sm:text-sm">
               {paginatedUsers.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="py-12 text-center text-slate-400 dark:text-slate-500">
+                  <td data-empty="true" colSpan="6" className="py-12 text-center text-slate-400 dark:text-slate-500">
                     <p className="font-semibold text-slate-600 dark:text-slate-300">No users found</p>
                     <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
                       Try adjusting filters or add a user account.
@@ -304,7 +304,7 @@ export function Users() {
                       key={user.id}
                       className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors"
                     >
-                      <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
+                      <td data-label="User" className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
                         <div className="flex items-center gap-3">
                           <img
                             src={
@@ -332,7 +332,7 @@ export function Users() {
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td data-label="Role" className="py-3.5 px-4">
                         <Badge
                           variant={
                             user.role === 'admin'
@@ -343,13 +343,13 @@ export function Users() {
                           {getRoleName(user.role)}
                         </Badge>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400 text-xs">
+                      <td data-label="Department" className="py-3.5 px-4 text-slate-600 dark:text-slate-400 text-xs">
                         <div className="flex items-center gap-1.5">
                           <Building className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                           <span>{user.department || 'General'}</span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td data-label="Status" className="py-3.5 px-4">
                         <button
                           onClick={() => handleToggleStatus(user)}
                           disabled={!can('users:edit') || isCurrent}
@@ -364,10 +364,10 @@ export function Users() {
                           </Badge>
                         </button>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs font-mono">
+                      <td data-label="Created Date" className="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs font-mono">
                         {user.createdAt ? user.createdAt.split('T')[0] : '2026-01-01'}
                       </td>
-                      <td className="py-3.5 px-4 text-right">
+                      <td data-label="Actions" className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1">
                           {can('users:edit') && (
                             <button
@@ -442,7 +442,7 @@ export function Users() {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="e.g. Maya Lin"
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -456,7 +456,7 @@ export function Users() {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="user@focushub.io"
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -468,7 +468,7 @@ export function Users() {
               <select
                 value={formData.role}
                 onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
               >
                 {roles.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -485,7 +485,7 @@ export function Users() {
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
               >
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
@@ -502,7 +502,7 @@ export function Users() {
               value={formData.department}
               onChange={(e) => setFormData({ ...formData, department: e.target.value })}
               placeholder="e.g. Operations, Finance"
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
         </form>

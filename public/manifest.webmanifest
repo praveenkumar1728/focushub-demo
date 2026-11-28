@@ -4,8 +4,8 @@
   "description": "Clean, modern, responsive personal management application for income, expenses, learning, and RBAC governance.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#4f46e5",
+  "background_color": "#efeae4",
+  "theme_color": "#56939a",
   "orientation": "portrait-primary",
   "icons": [
     {

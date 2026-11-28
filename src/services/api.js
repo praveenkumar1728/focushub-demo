@@ -99,6 +99,87 @@ export const api = {
   },
 
   // -------------------------------------------------------------
+  // LEND CRUD
+  // A lend is money you gave to someone. It counts against your balance.
+  // Clearing it (they paid you back) adds a linked Income record.
+  // -------------------------------------------------------------
+  async getLends() {
+    return storageService.getLends();
+  },
+
+  async createLend(data) {
+    const items = storageService.getLends();
+    const newItem = {
+      ...data,
+      id: `lend_${Date.now()}`,
+      amount: Number(data.amount) || 0,
+      status: 'Pending',
+      createdAt: new Date().toISOString(),
+    };
+    items.unshift(newItem);
+    storageService.saveLends(items);
+    return newItem;
+  },
+
+  async updateLend(id, data) {
+    const items = storageService.getLends();
+    const index = items.findIndex((l) => l.id === id);
+    if (index === -1) throw new Error('Lend record not found');
+    const updated = {
+      ...items[index],
+      ...data,
+      amount: data.amount !== undefined ? Number(data.amount) || 0 : items[index].amount,
+      updatedAt: new Date().toISOString(),
+    };
+    items[index] = updated;
+    storageService.saveLends(items);
+    return updated;
+  },
+
+  async deleteLend(id) {
+    storageService.saveLends(storageService.getLends().filter((l) => l.id !== id));
+    return { success: true, id };
+  },
+
+  /** Mark a lend as repaid and add the amount back as an Income record. */
+  async clearLend(id, clearedDate) {
+    const lends = storageService.getLends();
+    const index = lends.findIndex((l) => l.id === id);
+    if (index === -1) throw new Error('Lend record not found');
+    const lend = lends[index];
+    if (lend.status === 'Cleared') throw new Error('This lend is already cleared');
+
+    const date = clearedDate || new Date().toISOString().split('T')[0];
+    const incomeItem = await this.createIncome({
+      title: `Loan repaid – ${lend.person}`,
+      category: 'Loan Repaid',
+      amount: lend.amount,
+      date,
+      notes: lend.notes ? `Lend: ${lend.notes}` : 'Auto-added when lend was cleared',
+      lendId: lend.id,
+    });
+
+    const updated = { ...lend, status: 'Cleared', clearedDate: date, incomeId: incomeItem.id };
+    lends[index] = updated;
+    storageService.saveLends(lends);
+    return { lend: updated, income: incomeItem };
+  },
+
+  /** Undo a clear: set back to Pending and remove the linked Income record. */
+  async reopenLend(id) {
+    const lends = storageService.getLends();
+    const index = lends.findIndex((l) => l.id === id);
+    if (index === -1) throw new Error('Lend record not found');
+    const lend = lends[index];
+    if (lend.incomeId) await this.deleteIncome(lend.incomeId);
+    const { clearedDate, incomeId, ...rest } = lend;
+    const updated = { ...rest, status: 'Pending' };
+    lends[index] = updated;
+    storageService.saveLends(lends);
+    return { lend: updated, removedIncomeId: incomeId || null };
+  },
+
+  // -------------------------------------------------------------
   // EXPENSES CRUD
   // -------------------------------------------------------------
   async getExpenses() {

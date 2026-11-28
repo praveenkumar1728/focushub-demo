@@ -20,7 +20,7 @@ import { SearchInput } from '../components/common/SearchInput';
 import { Pagination } from '../components/common/Pagination';
 import { ExportModal } from '../components/export/ExportModal';
 
-const CATEGORIES = ['All', 'Salary', 'Business', 'Freelance', 'Investments', 'Other'];
+const CATEGORIES = ['All', 'Salary', 'Business', 'Freelance', 'Investments', 'Loan Repaid', 'Other'];
 
 export function Income() {
   const { income, addIncome, editIncome, removeIncome } = useData();
@@ -178,7 +178,7 @@ export function Income() {
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1">
         <StatCard
           title="Total Income"
           value={formatRupees(metrics.total)}
@@ -207,7 +207,7 @@ export function Income() {
       </div>
 
       {/* Simple Search & Filter */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors">
+      <div className="neu-card p-4 rounded-3xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors">
         <div className="w-full sm:w-72">
           <SearchInput
             value={searchTerm}
@@ -227,7 +227,7 @@ export function Income() {
               setCategoryFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-medium px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="neu-input text-slate-900 dark:text-slate-100 rounded-xl text-xs font-medium px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -239,11 +239,11 @@ export function Income() {
       </div>
 
       {/* Simple Clean Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden transition-colors">
+      <div className="neu-card rounded-3xl overflow-hidden transition-colors">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="responsive-table w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <tr className="border-b neu-divider text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-4">Title / Source</th>
                 <th className="py-3 px-4">Category</th>
                 <th className="py-3 px-4">Amount (₹)</th>
@@ -252,10 +252,10 @@ export function Income() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+            <tbody className="divide-y divide-slate-200/60 dark:divide-white/5 text-xs sm:text-sm">
               {paginatedIncome.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="py-12 text-center text-slate-400 dark:text-slate-500">
+                  <td data-empty="true" colSpan="6" className="py-12 text-center text-slate-400 dark:text-slate-500">
                     <p className="font-semibold text-slate-600 dark:text-slate-300">
                       No income records yet
                     </p>
@@ -270,22 +270,22 @@ export function Income() {
                     key={item.id}
                     className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors"
                   >
-                    <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
+                    <td data-label="Title / Source" className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
                       {item.title}
                     </td>
-                    <td className="py-3.5 px-4">
+                    <td data-label="Category" className="py-3.5 px-4">
                       <Badge variant="primary">{item.category}</Badge>
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                    <td data-label="Amount (₹)" className="py-3.5 px-4 font-bold text-emerald-600 dark:text-emerald-400 font-mono">
                       +{formatRupees(item.amount)}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400 text-xs">
+                    <td data-label="Date" className="py-3.5 px-4 text-slate-600 dark:text-slate-400 text-xs">
                       {item.date}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs">
+                    <td data-label="Notes" className="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs">
                       {item.notes || '-'}
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td data-label="Actions" className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1">
                         {can('income:edit') && (
                           <button
@@ -359,7 +359,7 @@ export function Income() {
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="e.g. Salary, Client Project, Sales"
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -371,7 +371,7 @@ export function Income() {
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
               >
                 {CATEGORIES.filter((c) => c !== 'All').map((c) => (
                   <option key={c} value={c}>
@@ -393,7 +393,7 @@ export function Income() {
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                 placeholder="₹ e.g. 25000"
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
               />
             </div>
           </div>
@@ -407,7 +407,7 @@ export function Income() {
               required
               value={formData.date}
               onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+              className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
             />
           </div>
 
@@ -420,7 +420,7 @@ export function Income() {
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               placeholder="Optional notes or details..."
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
         </form>

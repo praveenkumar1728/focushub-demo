@@ -54,6 +54,9 @@
         "learnings:view",
         "learnings:create",
         "learnings:edit",
+        "lend:view",
+        "lend:create",
+        "lend:edit",
         "export:data"
       ]
     }
@@ -77,6 +80,10 @@
     { "id": "users:delete", "module": "Users", "label": "Delete User", "description": "Can remove users" },
     { "id": "permissions:view", "module": "Permissions", "label": "View Roles Matrix", "description": "Can view roles and permissions" },
     { "id": "permissions:manage", "module": "Permissions", "label": "Manage Roles & Matrix", "description": "Can create roles and toggle permissions" },
+    { "id": "lend:view", "module": "Lend", "label": "View Lend Records", "description": "Can view money lent to others" },
+    { "id": "lend:create", "module": "Lend", "label": "Record Lend", "description": "Can record new money lent" },
+    { "id": "lend:edit", "module": "Lend", "label": "Edit & Clear Lend", "description": "Can edit lends and mark them cleared" },
+    { "id": "lend:delete", "module": "Lend", "label": "Delete Lend", "description": "Can delete lend records" },
     { "id": "export:data", "module": "Export", "label": "Export Data (PDF/XLSX/CSV/DOCX)", "description": "Can export reports" }
   ],
   "income": [],

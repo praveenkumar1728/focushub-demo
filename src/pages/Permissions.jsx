@@ -156,7 +156,7 @@ export function Permissions() {
           return (
             <div
               key={role.id}
-              className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-2xs flex flex-col justify-between transition-colors"
+              className="neu-card rounded-3xl p-5 flex flex-col justify-between transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -235,7 +235,7 @@ export function Permissions() {
         <div className="overflow-x-auto -mx-5 -my-5">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-2xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+              <tr className="border-b neu-divider text-2xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
                 <th className="py-3 px-5 w-72">Permission Privilege</th>
                 {roles.map((role) => (
                   <th key={role.id} className="py-3 px-4 text-center font-semibold">
@@ -244,7 +244,7 @@ export function Permissions() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+            <tbody className="divide-y divide-slate-200/60 dark:divide-white/5 text-xs">
               {Object.entries(groupedPermissions).map(([moduleName, perms]) => (
                 <React.Fragment key={moduleName}>
                   {/* Module Group Header */}
@@ -305,7 +305,7 @@ export function Permissions() {
                                 className={`w-5 h-5 rounded-md flex items-center justify-center mx-auto transition cursor-pointer ${
                                   isGranted
                                     ? 'bg-indigo-600 dark:bg-indigo-500 text-white shadow-2xs hover:bg-indigo-700'
-                                    : 'border border-slate-300 dark:border-slate-700 hover:border-indigo-400 bg-white dark:bg-slate-800'
+                                    : ' hover:border-indigo-400 neu-input'
                                 }`}
                                 aria-label={`Toggle ${perm.label} for ${role.name}`}
                               >
@@ -360,7 +360,7 @@ export function Permissions() {
               value={roleForm.name}
               onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
               placeholder="e.g. Project Lead, Accountant"
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -373,7 +373,7 @@ export function Permissions() {
               value={roleForm.description}
               onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })}
               placeholder="Describe role responsibilities..."
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -381,7 +381,7 @@ export function Permissions() {
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
               Initial Permissions
             </label>
-            <div className="max-h-48 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-lg p-3 space-y-2 bg-slate-50/50 dark:bg-slate-950/40">
+            <div className="max-h-48 overflow-y-auto neu-inset rounded-2xl p-3 space-y-2">
               {permissionsList.map((perm) => {
                 const checked = roleForm.permissions.includes(perm.id);
                 return (
@@ -448,7 +448,7 @@ export function Permissions() {
               required
               value={roleForm.name}
               onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -460,7 +460,7 @@ export function Permissions() {
               rows="3"
               value={roleForm.description}
               onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })}
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
         </form>

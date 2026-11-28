@@ -2,36 +2,302 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ------------------------------------------------------------------
+   Soft UI theme — pastel clay palette (cream, powder teal, sage, peach)
+   The standard Tailwind color names are remapped so every page picks
+   up the new look without touching each class.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  /* Neutral: warm cream → cool charcoal */
+  --color-slate-50: #f3eee8;
+  --color-slate-100: #ebe5de;
+  --color-slate-200: #dfd8d0;
+  --color-slate-300: #cac2b9;
+  --color-slate-400: #a19a93;
+  --color-slate-500: #7b7671;
+  --color-slate-600: #5d5b58;
+  --color-slate-700: #45494a;
+  --color-slate-800: #30363a;
+  --color-slate-900: #262b2f;
+  --color-slate-950: #1c2023;
+
+  /* Primary: powder teal */
+  --color-indigo-50: #eef6f6;
+  --color-indigo-100: #d9ecec;
+  --color-indigo-200: #b9dadb;
+  --color-indigo-300: #94c4c7;
+  --color-indigo-400: #70abb0;
+  --color-indigo-500: #56939a;
+  --color-indigo-600: #477d84;
+  --color-indigo-700: #3b676d;
+  --color-indigo-800: #31555a;
+  --color-indigo-900: #29464a;
+  --color-indigo-950: #182b2e;
+
+  --color-violet-400: #a9c9cf;
+  --color-violet-500: #8fb8bf;
+
+  /* Success: sage */
+  --color-emerald-50: #f0f6ef;
+  --color-emerald-100: #ddebdc;
+  --color-emerald-200: #c3dbc3;
+  --color-emerald-300: #a5c9a8;
+  --color-emerald-400: #85b18a;
+  --color-emerald-500: #6a9a70;
+  --color-emerald-600: #57815c;
+  --color-emerald-700: #47694c;
+  --color-emerald-800: #3b5540;
+  --color-emerald-900: #314636;
+  --color-emerald-950: #1a281d;
+
+  /* Danger: peach / terracotta */
+  --color-rose-50: #fdf3ee;
+  --color-rose-100: #fae4d9;
+  --color-rose-200: #f5cdb9;
+  --color-rose-300: #eeb196;
+  --color-rose-400: #e49373;
+  --color-rose-500: #d5775a;
+  --color-rose-600: #bf6046;
+  --color-rose-700: #9f4d38;
+  --color-rose-800: #823f31;
+  --color-rose-900: #6b362b;
+  --color-rose-950: #3a1b15;
+
+  /* Warning: sand */
+  --color-amber-50: #fbf6ec;
+  --color-amber-100: #f6ead2;
+  --color-amber-200: #eed7aa;
+  --color-amber-300: #e4be7c;
+  --color-amber-400: #d9a557;
+  --color-amber-500: #c88d3e;
+  --color-amber-600: #ab7231;
+  --color-amber-700: #8b592b;
+  --color-amber-800: #724928;
+  --color-amber-900: #5e3d24;
+  --color-amber-950: #342011;
+
+  /* Accent: lavender */
+  --color-purple-50: #f5f2f9;
+  --color-purple-100: #eae4f2;
+  --color-purple-200: #d7cbe6;
+  --color-purple-300: #bdaad5;
+  --color-purple-400: #a18ac1;
+  --color-purple-500: #876fab;
+  --color-purple-600: #715a90;
+  --color-purple-700: #5e4b77;
+  --color-purple-800: #4e3f62;
+  --color-purple-900: #413551;
+  --color-purple-950: #261e31;
+
+  /* Info: powder blue */
+  --color-sky-50: #f0f5f9;
+  --color-sky-100: #dde9f2;
+  --color-sky-200: #c1d7e7;
+  --color-sky-300: #9dbfd8;
+  --color-sky-400: #79a5c6;
+  --color-sky-500: #5f8db1;
+  --color-sky-600: #4e7596;
+  --color-sky-700: #42607a;
+  --color-sky-800: #384f64;
+  --color-sky-900: #304253;
+  --color-sky-950: #1c2733;
+}
+
+/* Neumorphic surface tokens */
+:root {
+  --neu-bg: #e8e2da;
+  --neu-surface: #faf8f5;
+  --neu-well: #efeae4;
+  --neu-border: rgba(140, 120, 100, 0.16);
+  --neu-shadow-dark: rgba(140, 120, 100, 0.28);
+  --neu-shadow-light: rgba(255, 255, 255, 0.85);
+  --neu-divider: rgba(140, 120, 100, 0.18);
+}
+.dark {
+  --neu-bg: #171b1e;
+  --neu-surface: #252b2f;
+  --neu-well: #1d2225;
+  --neu-border: rgba(255, 255, 255, 0.07);
+  --neu-shadow-dark: rgba(0, 0, 0, 0.55);
+  --neu-shadow-light: rgba(255, 255, 255, 0.03);
+  --neu-divider: rgba(255, 255, 255, 0.08);
+}
+
+@utility neu-page {
+  background-color: var(--neu-bg);
+}
+
+/* Raised card — lighter surface, soft edge and a two-layer shadow */
+@utility neu-card {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    0 1px 2px var(--neu-shadow-dark),
+    10px 12px 28px -6px var(--neu-shadow-dark),
+    -8px -8px 20px var(--neu-shadow-light);
+}
+
+/* Small raised element (buttons, icon chips) */
+@utility neu-raised {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    0 1px 2px var(--neu-shadow-dark),
+    4px 5px 12px -2px var(--neu-shadow-dark),
+    -4px -4px 10px var(--neu-shadow-light);
+}
+
+/* Pressed / inset well */
+@utility neu-inset {
+  background-color: var(--neu-well);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    inset 3px 3px 7px var(--neu-shadow-dark),
+    inset -3px -3px 7px var(--neu-shadow-light);
+}
+
+/* Form fields */
+@utility neu-input {
+  background-color: var(--neu-well);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    inset 2px 2px 5px var(--neu-shadow-dark),
+    inset -2px -2px 5px var(--neu-shadow-light);
+}
+
+@utility neu-divider {
+  border-color: var(--neu-divider);
+}
+
 @layer base {
   body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--neu-bg);
   }
 }
 
-/* Custom scrollbars for clean desktop UI */
+/* Soft scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
 }
-.dark ::-webkit-scrollbar-track {
-  background: #0f172a;
-}
-
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d6cdc3;
   border-radius: 9999px;
+  border: 2px solid var(--neu-bg);
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #3a4246;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #bfb4a8;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #4a5357;
+}
+
+/* ------------------------------------------------------------------
+   Responsive data tables: below 640px each row becomes a stacked card.
+   Cells need a data-label attribute (the column name).
+   ------------------------------------------------------------------ */
+@media (max-width: 639.98px) {
+  .responsive-table thead {
+    display: none;
+  }
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+  .responsive-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem;
+  }
+  .responsive-table tbody > tr {
+    border: 1px solid var(--neu-border);
+    border-radius: 1.125rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--neu-well);
+    box-shadow:
+      inset 2px 2px 5px var(--neu-shadow-dark),
+      inset -2px -2px 5px var(--neu-shadow-light);
+  }
+  .responsive-table tbody > tr:has(> td[data-empty]) {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .responsive-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    text-align: right;
+    min-width: 0;
+  }
+  .responsive-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    color: var(--color-slate-500);
+  }
+  /* First cell = row title */
+  .responsive-table td:first-child {
+    justify-content: flex-start;
+    text-align: left;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.2rem;
+    border-bottom: 1px solid var(--neu-divider);
+  }
+  .responsive-table td:first-child::before,
+  .responsive-table td[data-label='Actions']::before,
+  .responsive-table td[data-empty]::before {
+    display: none;
+  }
+  .responsive-table td[data-label='Actions'] {
+    justify-content: flex-end;
+    padding-top: 0.5rem;
+    margin-top: 0.2rem;
+    border-top: 1px solid var(--neu-divider);
+  }
+  .responsive-table td[data-label='Progress'] > * {
+    flex: 1;
+    max-width: 65%;
+  }
+  .responsive-table td[data-empty] {
+    display: block;
+    text-align: center;
+    border: 0;
+    margin: 0;
+    padding: 2rem 0;
+  }
+}
+
+/* Respect the iPhone home indicator for the floating bottom bar */
+.safe-bottom {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }

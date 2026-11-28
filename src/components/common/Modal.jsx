@@ -30,19 +30,19 @@ export function Modal({
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 dark:bg-black/75 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-slate-500/30 dark:bg-black/60 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
       <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
         <div
-          className={`relative transform overflow-hidden rounded-2xl bg-white dark:bg-slate-900 text-left shadow-2xl transition-all sm:my-8 w-full ${maxWidth} border border-slate-200 dark:border-slate-800`}
+          className={`relative transform overflow-hidden rounded-3xl neu-card text-left transition-all sm:my-8 w-full ${maxWidth}`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40">
+          <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b neu-divider">
             <div>
-              <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">
                 {title}
               </h3>
               {subtitle && (
@@ -53,10 +53,10 @@ export function Modal({
             </div>
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-full neu-raised text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 active:neu-inset transition cursor-pointer"
               aria-label="Close modal"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
@@ -67,7 +67,7 @@ export function Modal({
 
           {/* Footer */}
           {footer && (
-            <div className="px-6 py-3.5 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
+            <div className="px-6 py-4 border-t neu-divider flex items-center justify-end gap-2.5">
               {footer}
             </div>
           )}

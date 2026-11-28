@@ -15,7 +15,7 @@ export function AppLayout() {
   }
 
   return (
-    <div className="flex h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden font-sans transition-colors duration-150">
+    <div className="flex h-dvh neu-page text-slate-900 dark:text-slate-100 overflow-hidden font-sans transition-colors duration-150">
       {/* Desktop Sidebar (hidden on mobile/tablet) */}
       <div className="hidden lg:flex shrink-0">
         <Sidebar />
@@ -28,7 +28,7 @@ export function AppLayout() {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Navbar onOpenMobile={() => setMobileNavOpen(true)} />
 
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-20 lg:pb-8">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] lg:pb-8">
           <div className="max-w-7xl mx-auto">
             <Outlet />
           </div>

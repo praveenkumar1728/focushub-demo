@@ -23,7 +23,7 @@ import { CategoryBreakdown } from '../components/charts/CategoryBreakdown';
 import { ExportModal } from '../components/export/ExportModal';
 
 export function Dashboard() {
-  const { income, expenses, learnings } = useData();
+  const { income, expenses, learnings, lends = [] } = useData();
   const { currentUser, can } = useAuth();
   const navigate = useNavigate();
 
@@ -33,7 +33,12 @@ export function Dashboard() {
   const stats = useMemo(() => {
     const totalIncome = income.reduce((s, i) => s + Number(i.amount || 0), 0);
     const totalExpenses = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-    const netSavings = totalIncome - totalExpenses;
+    const totalLent = lends.reduce((s, l) => s + Number(l.amount || 0), 0);
+    const lentOutstanding = lends
+      .filter((l) => l.status !== 'Cleared')
+      .reduce((s, l) => s + Number(l.amount || 0), 0);
+    // Lent money leaves your balance; when cleared it returns as an Income entry
+    const netSavings = totalIncome - totalExpenses - totalLent;
     const savingsRate =
       totalIncome > 0 ? Math.round((netSavings / totalIncome) * 100) : 0;
 
@@ -56,11 +61,12 @@ export function Dashboard() {
       totalExpenses,
       netSavings,
       savingsRate,
+      lentOutstanding,
       totalLearningHours,
       completedLearnings,
       recentTx,
     };
-  }, [income, expenses, learnings]);
+  }, [income, expenses, learnings, lends]);
 
   const formatRupees = (amt) =>
     new Intl.NumberFormat('en-IN', {
@@ -74,63 +80,52 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Top Banner & Quick Actions */}
-      <div className="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+      <div className="neu-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+        {/* Organic pastel shapes */}
+        <svg
+          className="absolute right-0 top-0 h-full w-2/3 sm:w-1/2 pointer-events-none opacity-90"
+          viewBox="0 0 400 220"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+        >
+          <path d="M120 220 C 150 120, 250 160, 280 80 S 400 40, 400 0 L 400 220 Z" className="fill-indigo-200/80 dark:fill-indigo-900/60" />
+          <path d="M180 220 C 220 170, 300 190, 340 130 S 400 110, 400 100 L 400 220 Z" className="fill-emerald-200/90 dark:fill-emerald-900/60" />
+          <circle cx="330" cy="62" r="34" className="fill-rose-200 dark:fill-rose-900/60" />
+          <circle cx="250" cy="40" r="12" className="fill-amber-200 dark:fill-amber-900/60" />
+        </svg>
+
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-xl">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+          <div className="space-y-2 max-w-xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold neu-inset text-indigo-600 dark:text-indigo-300">
               <IndianRupee className="w-3 h-3" />
               FocusHub Personal Dashboard
             </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-              Welcome, {currentUser?.name || 'User'}
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100">
+              Welcome, <span className="text-indigo-500 dark:text-indigo-300">{currentUser?.name || 'User'}</span>
             </h2>
-            <p className="text-slate-300 text-xs sm:text-sm">
+            <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
               Overview of your personal income, expenses, balance (in ₹), and learning progress.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             {can('income:create') && (
-              <Button
-                variant="primary"
-                size="sm"
-                icon={Plus}
-                onClick={() => navigate('/income')}
-                className="bg-emerald-600 hover:bg-emerald-700 border-none shadow-sm"
-              >
+              <Button variant="success" size="sm" icon={Plus} onClick={() => navigate('/income')}>
                 Add Income
               </Button>
             )}
             {can('expenses:create') && (
-              <Button
-                variant="secondary"
-                size="sm"
-                icon={Plus}
-                onClick={() => navigate('/expenses')}
-                className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-              >
+              <Button variant="secondary" size="sm" icon={Plus} onClick={() => navigate('/expenses')}>
                 Add Expense
               </Button>
             )}
             {can('learnings:create') && (
-              <Button
-                variant="secondary"
-                size="sm"
-                icon={BookOpen}
-                onClick={() => navigate('/learnings')}
-                className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-              >
+              <Button variant="secondary" size="sm" icon={BookOpen} onClick={() => navigate('/learnings')}>
                 Add Topic
               </Button>
             )}
             {can('export:data') && hasFinancialData && (
-              <Button
-                variant="secondary"
-                size="sm"
-                icon={Download}
-                onClick={() => setExportOpen(true)}
-                className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-              >
+              <Button variant="secondary" size="sm" icon={Download} onClick={() => setExportOpen(true)}>
                 Export
               </Button>
             )}
@@ -139,7 +134,7 @@ export function Dashboard() {
       </div>
 
       {/* Metric Cards Row in Rupees */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         <StatCard
           title="Total Income"
           value={formatRupees(stats.totalIncome)}
@@ -164,13 +159,17 @@ export function Dashboard() {
           title="Net Balance"
           value={formatRupees(stats.netSavings)}
           subtitle={
-            stats.totalIncome > 0
+            stats.lentOutstanding > 0
+              ? `${formatRupees(stats.lentOutstanding)} lent out`
+              : stats.totalIncome > 0
               ? `${stats.savingsRate}% savings rate`
               : 'Current balance'
           }
           trend={stats.netSavings >= 0 ? 'Surplus' : 'Deficit'}
           trendPositive={stats.netSavings >= 0}
           icon={Wallet}
+          progress={stats.totalIncome > 0 ? Math.max(0, stats.savingsRate) : undefined}
+          progressColor={stats.netSavings >= 0 ? 'text-indigo-400' : 'text-amber-400'}
           iconBg={
             stats.netSavings >= 0
               ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400'
@@ -185,6 +184,12 @@ export function Dashboard() {
           trend={`${learnings.length} topics`}
           trendPositive={true}
           icon={GraduationCap}
+          progress={
+            learnings.length > 0
+              ? Math.round((stats.completedLearnings / learnings.length) * 100)
+              : undefined
+          }
+          progressColor="text-purple-400"
           iconBg="bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400"
         />
       </div>
@@ -259,20 +264,20 @@ export function Dashboard() {
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="space-y-2.5">
                 {stats.recentTx.map((tx) => {
                   const isIncome = tx.txType === 'income';
                   return (
                     <div
                       key={`${tx.txType}_${tx.id}`}
-                      className="py-3 flex items-center justify-between gap-4 first:pt-0 last:pb-0"
+                      className="p-3 rounded-2xl neu-inset flex items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                          className={`w-10 h-10 rounded-xl neu-raised flex items-center justify-center shrink-0 ${
                             isIncome
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'
-                              : 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400'
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-rose-500 dark:text-rose-400'
                           }`}
                         >
                           {isIncome ? (
@@ -361,10 +366,10 @@ export function Dashboard() {
                       </Badge>
                     </div>
 
-                    <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div className="w-full neu-inset rounded-full h-2.5 p-0.5 overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          topic.status === 'Completed' ? 'bg-emerald-500' : 'bg-indigo-600'
+                          topic.status === 'Completed' ? 'bg-emerald-300' : 'bg-indigo-300'
                         }`}
                         style={{ width: `${topic.progress}%` }}
                       />

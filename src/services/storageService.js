@@ -16,6 +16,7 @@ const STORAGE_KEYS = {
   EXPENSES: 'focushub_v1_expenses',
   EXPENSE_CATEGORIES: 'focushub_v1_expense_categories',
   LEARNINGS: 'focushub_v1_learnings',
+  LENDS: 'focushub_v1_lends',
   USERS: 'focushub_v1_users',
   ROLES: 'focushub_v1_roles',
   ACTIVE_USER: 'focushub_v1_active_user',
@@ -54,9 +55,9 @@ export const storageService = {
         JSON.stringify(DEFAULT_EXPENSE_CATEGORIES)
       );
       localStorage.setItem(STORAGE_KEYS.LEARNINGS, JSON.stringify([]));
+      localStorage.setItem(STORAGE_KEYS.LENDS, JSON.stringify([]));
       localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(initialData.users));
       localStorage.setItem(STORAGE_KEYS.ROLES, JSON.stringify(initialData.roles));
-      localStorage.setItem(STORAGE_KEYS.ACTIVE_USER, JSON.stringify(initialData.users[0]));
       localStorage.setItem(STORAGE_KEYS.VERSION, 'v2_rupees_clean');
     } catch (e) {
       console.error('Error resetting storage', e);
@@ -114,6 +115,14 @@ export const storageService = {
     this.setItem(STORAGE_KEYS.LEARNINGS, data);
   },
 
+  // Lends (money lent to others)
+  getLends() {
+    return this.getItem(STORAGE_KEYS.LENDS, []);
+  },
+  saveLends(data) {
+    this.setItem(STORAGE_KEYS.LENDS, data);
+  },
+
   // Users
   getUsers() {
     return this.getItem(STORAGE_KEYS.USERS, initialData.users);
@@ -132,7 +141,8 @@ export const storageService = {
 
   // Active User / Session
   getActiveUser() {
-    return this.getItem(STORAGE_KEYS.ACTIVE_USER, initialData.users[0]);
+    // No session by default — the app opens on the Login page
+    return this.getItem(STORAGE_KEYS.ACTIVE_USER, null);
   },
   setActiveUser(user) {
     this.setItem(STORAGE_KEYS.ACTIVE_USER, user);
@@ -143,6 +153,51 @@ export const storageService = {
     } catch (e) {
       console.error('Error clearing active user:', e);
     }
+  },
+
+  // -------------------------------------------------------------
+  // JSON BACKUP & RESTORE (FOR MULTI-DEVICE DATA TRANSFER)
+  // -------------------------------------------------------------
+  exportBackup() {
+    const backupData = {
+      app: 'FocusHub V1',
+      version: '1.0',
+      exportedAt: new Date().toISOString(),
+      income: this.getIncome(),
+      expenses: this.getExpenses(),
+      expenseCategories: this.getExpenseCategories(),
+      learnings: this.getLearnings(),
+      lends: this.getLends(),
+      users: this.getUsers(),
+      roles: this.getRoles(),
+    };
+    const jsonBlob = new Blob([JSON.stringify(backupData, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(jsonBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `focushub_backup_${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    return backupData;
+  },
+
+  importBackup(backupData) {
+    if (!backupData || typeof backupData !== 'object') {
+      throw new Error('Invalid JSON file. Please provide a valid FocusHub backup.');
+    }
+    if (Array.isArray(backupData.income)) this.saveIncome(backupData.income);
+    if (Array.isArray(backupData.expenses)) this.saveExpenses(backupData.expenses);
+    if (Array.isArray(backupData.expenseCategories))
+      this.saveExpenseCategories(backupData.expenseCategories);
+    if (Array.isArray(backupData.learnings)) this.saveLearnings(backupData.learnings);
+    if (Array.isArray(backupData.lends)) this.saveLends(backupData.lends);
+    if (Array.isArray(backupData.users)) this.saveUsers(backupData.users);
+    if (Array.isArray(backupData.roles)) this.saveRoles(backupData.roles);
+    return true;
   },
 };
 

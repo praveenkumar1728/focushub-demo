@@ -16,8 +16,8 @@ export function CategoryBreakdown({ title, items = [], isExpense = false }) {
     .slice(0, 5);
 
   const colors = isExpense
-    ? ['bg-rose-500', 'bg-amber-500', 'bg-indigo-500', 'bg-sky-500', 'bg-emerald-500']
-    : ['bg-emerald-500', 'bg-indigo-500', 'bg-blue-500', 'bg-purple-500', 'bg-teal-500'];
+    ? ['bg-rose-300', 'bg-amber-300', 'bg-indigo-300', 'bg-purple-300', 'bg-emerald-300']
+    : ['bg-emerald-300', 'bg-indigo-300', 'bg-sky-300', 'bg-purple-300', 'bg-amber-300'];
 
   return (
     <div className="space-y-3">
@@ -31,7 +31,7 @@ export function CategoryBreakdown({ title, items = [], isExpense = false }) {
           No expenses recorded yet
         </p>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-3.5">
           {sortedCategories.map(([category, amount], idx) => {
             const percentage = totalAmount > 0 ? Math.round((amount / totalAmount) * 100) : 0;
             return (
@@ -49,7 +49,7 @@ export function CategoryBreakdown({ title, items = [], isExpense = false }) {
                     </span>
                   </div>
                 </div>
-                <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div className="w-full neu-inset rounded-full h-2.5 p-0.5 overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       colors[idx % colors.length]

@@ -261,7 +261,7 @@ export function Expenses() {
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1">
         <StatCard
           title="Total Expenses"
           value={formatRupees(metrics.total)}
@@ -290,7 +290,7 @@ export function Expenses() {
       </div>
 
       {/* Search & Category Filter Toolbar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors">
+      <div className="neu-card p-4 rounded-3xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors">
         <div className="w-full sm:w-72">
           <SearchInput
             value={searchTerm}
@@ -310,7 +310,7 @@ export function Expenses() {
               setCategoryFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-medium px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="neu-input text-slate-900 dark:text-slate-100 rounded-xl text-xs font-medium px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
           >
             <option value="All">All Categories</option>
             {expenseCategories.map((c) => (
@@ -331,11 +331,11 @@ export function Expenses() {
       </div>
 
       {/* Clean Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden transition-colors">
+      <div className="neu-card rounded-3xl overflow-hidden transition-colors">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="responsive-table w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <tr className="border-b neu-divider text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-4">Title / Purpose</th>
                 <th className="py-3 px-4">Category</th>
                 <th className="py-3 px-4">Amount (₹)</th>
@@ -344,10 +344,10 @@ export function Expenses() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+            <tbody className="divide-y divide-slate-200/60 dark:divide-white/5 text-xs sm:text-sm">
               {paginatedExpenses.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="py-12 text-center text-slate-400 dark:text-slate-500">
+                  <td data-empty="true" colSpan="6" className="py-12 text-center text-slate-400 dark:text-slate-500">
                     <p className="font-semibold text-slate-600 dark:text-slate-300">
                       No expense records yet
                     </p>
@@ -362,22 +362,22 @@ export function Expenses() {
                     key={item.id}
                     className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors"
                   >
-                    <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
+                    <td data-label="Title / Purpose" className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
                       {item.title}
                     </td>
-                    <td className="py-3.5 px-4">
+                    <td data-label="Category" className="py-3.5 px-4">
                       <Badge variant="purple">{item.category}</Badge>
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-slate-100 font-mono">
+                    <td data-label="Amount (₹)" className="py-3.5 px-4 font-bold text-slate-900 dark:text-slate-100 font-mono">
                       -{formatRupees(item.amount)}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600 dark:text-slate-400 text-xs">
+                    <td data-label="Date" className="py-3.5 px-4 text-slate-600 dark:text-slate-400 text-xs">
                       {item.date}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs">
+                    <td data-label="Notes" className="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs">
                       {item.notes || '-'}
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td data-label="Actions" className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1">
                         {can('expenses:edit') && (
                           <button
@@ -451,7 +451,7 @@ export function Expenses() {
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="e.g. Groceries, Electricity Bill, Fuel"
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -477,7 +477,7 @@ export function Expenses() {
                     value={inlineCatName}
                     onChange={(e) => setInlineCatName(e.target.value)}
                     placeholder="Category name..."
-                    className="w-full text-xs px-2.5 py-2 border border-indigo-400 dark:border-indigo-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full text-xs px-2.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
                   />
                   <Button
                     type="button"
@@ -492,7 +492,7 @@ export function Expenses() {
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                  className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
                 >
                   {expenseCategories.map((c) => (
                     <option key={c} value={c}>
@@ -515,7 +515,7 @@ export function Expenses() {
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                 placeholder="₹ e.g. 1500"
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
               />
             </div>
           </div>
@@ -529,7 +529,7 @@ export function Expenses() {
               required
               value={formData.date}
               onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+              className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
             />
           </div>
 
@@ -542,7 +542,7 @@ export function Expenses() {
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               placeholder="Optional notes or details..."
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
         </form>
@@ -578,7 +578,7 @@ export function Expenses() {
               value={newCategoryName}
               onChange={(e) => setNewCategoryName(e.target.value)}
               placeholder="New category name (e.g. Fuel, EMI)..."
-              className="flex-1 text-sm px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="flex-1 text-sm px-3 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
             <Button
               type="submit"
@@ -592,7 +592,7 @@ export function Expenses() {
           </form>
 
           {/* Categories List */}
-          <div className="border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
+          <div className="border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-200/60 dark:divide-white/5 max-h-72 overflow-y-auto">
             {expenseCategories.map((category) => {
               const count = expenses.filter((e) => e.category === category).length;
               const isEditing = editingCatName === category;
@@ -609,7 +609,7 @@ export function Expenses() {
                         autoFocus
                         value={editingCatValue}
                         onChange={(e) => setEditingCatValue(e.target.value)}
-                        className="flex-1 text-xs px-2.5 py-1 border border-indigo-400 dark:border-indigo-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        className="flex-1 text-xs px-2.5 py-1 neu-input text-slate-900 dark:text-slate-100 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-300 dark:focus:ring-indigo-700"
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') handleSaveEditCategory(category);
                           if (e.key === 'Escape') setEditingCatName(null);

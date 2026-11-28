@@ -9,6 +9,7 @@ import { Dashboard } from './pages/Dashboard';
 import { Income } from './pages/Income';
 import { Expenses } from './pages/Expenses';
 import { Learnings } from './pages/Learnings';
+import { Lend } from './pages/Lend';
 import { Users } from './pages/Users';
 import { Permissions } from './pages/Permissions';
 import { Login } from './pages/Login';
@@ -31,6 +32,7 @@ export default function App() {
                   <Route path="income" element={<Income />} />
                   <Route path="expenses" element={<Expenses />} />
                   <Route path="learnings" element={<Learnings />} />
+                  <Route path="lend" element={<Lend />} />
                   <Route path="users" element={<Users />} />
                   <Route path="permissions" element={<Permissions />} />
                   <Route path="*" element={<NotFound />} />

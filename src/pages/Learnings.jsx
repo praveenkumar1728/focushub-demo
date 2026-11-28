@@ -192,7 +192,7 @@ export function Learnings() {
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1">
         <StatCard
           title="Total Hours Studied"
           value={`${metrics.totalHours} hrs`}
@@ -222,7 +222,7 @@ export function Learnings() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors">
+      <div className="neu-card p-4 rounded-3xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors">
         <div className="w-full sm:w-72">
           <SearchInput
             value={searchTerm}
@@ -237,7 +237,7 @@ export function Learnings() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="neu-input text-slate-900 dark:text-slate-100 rounded-xl text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             >
               {LEARNING_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -252,7 +252,7 @@ export function Learnings() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="neu-input text-slate-900 dark:text-slate-100 rounded-xl text-xs font-medium px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             >
               {STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -263,12 +263,12 @@ export function Learnings() {
           </div>
 
           {/* View Toggle */}
-          <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg p-0.5 bg-slate-50 dark:bg-slate-800">
+          <div className="flex items-center neu-inset rounded-xl p-1 gap-1">
             <button
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-md transition cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-2xs font-semibold'
+                  ? 'neu-raised text-indigo-600 dark:text-indigo-300 font-semibold'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
               title="Grid View"
@@ -279,7 +279,7 @@ export function Learnings() {
               onClick={() => setViewMode('table')}
               className={`p-1.5 rounded-md transition cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-2xs font-semibold'
+                  ? 'neu-raised text-indigo-600 dark:text-indigo-300 font-semibold'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
               title="Table View"
@@ -293,7 +293,7 @@ export function Learnings() {
       {/* Grid View */}
       {viewMode === 'grid' ? (
         filteredLearnings.length === 0 ? (
-          <div className="bg-white dark:bg-slate-900 p-12 text-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500">
+          <div className="neu-card p-12 text-center rounded-3xl text-slate-400 dark:text-slate-500">
             <GraduationCap className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
             <p className="font-semibold text-slate-700 dark:text-slate-300">No learning topics yet</p>
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
@@ -307,7 +307,7 @@ export function Learnings() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition group"
+                  className="neu-card rounded-3xl p-5 flex flex-col justify-between transition group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
@@ -322,7 +322,7 @@ export function Learnings() {
                     </h3>
 
                     {item.notes && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-100 dark:border-slate-700/60 line-clamp-2">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 neu-inset p-2.5 rounded-xl line-clamp-2">
                         {item.notes}
                       </p>
                     )}
@@ -397,11 +397,11 @@ export function Learnings() {
         )
       ) : (
         /* Table View */
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden transition-colors">
+        <div className="neu-card rounded-3xl overflow-hidden transition-colors">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="responsive-table w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <tr className="border-b neu-divider text-2xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   <th className="py-3 px-4">Topic</th>
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4">Hours</th>
@@ -410,27 +410,27 @@ export function Learnings() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+              <tbody className="divide-y divide-slate-200/60 dark:divide-white/5 text-xs sm:text-sm">
                 {filteredLearnings.map((item) => (
                   <tr
                     key={item.id}
                     className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors"
                   >
-                    <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
+                    <td data-label="Topic" className="py-3.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
                       {item.title}
                     </td>
-                    <td className="py-3.5 px-4">
+                    <td data-label="Category" className="py-3.5 px-4">
                       <Badge variant="primary">{item.category}</Badge>
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-slate-700 dark:text-slate-300">
+                    <td data-label="Hours" className="py-3.5 px-4 font-mono text-slate-700 dark:text-slate-300">
                       {item.completedHours} / {item.targetHours}h
                     </td>
-                    <td className="py-3.5 px-4 w-40">
+                    <td data-label="Progress" className="py-3.5 px-4 w-40">
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div className="flex-1 neu-inset rounded-full h-2.5 p-0.5 overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
-                              item.status === 'Completed' ? 'bg-emerald-500' : 'bg-indigo-600'
+                              item.status === 'Completed' ? 'bg-emerald-300' : 'bg-indigo-300'
                             }`}
                             style={{ width: `${item.progress}%` }}
                           />
@@ -440,12 +440,12 @@ export function Learnings() {
                         </span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4">
+                    <td data-label="Status" className="py-3.5 px-4">
                       <Badge variant={item.status === 'Completed' ? 'success' : 'sky'}>
                         {item.status}
                       </Badge>
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td data-label="Actions" className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1">
                         {can('learnings:edit') && (
                           <button
@@ -520,7 +520,7 @@ export function Learnings() {
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               placeholder="e.g. React & TypeScript, Data Analysis, Accounting"
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
 
@@ -532,7 +532,7 @@ export function Learnings() {
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
               >
                 {LEARNING_CATEGORIES.filter((c) => c !== 'All').map((c) => (
                   <option key={c} value={c}>
@@ -549,7 +549,7 @@ export function Learnings() {
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                className="w-full text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 neu-input text-slate-900 dark:text-slate-100"
               >
                 <option value="Not Started">Not Started</option>
                 <option value="In Progress">In Progress</option>
@@ -569,7 +569,7 @@ export function Learnings() {
                 min="1"
                 value={formData.targetHours}
                 onChange={(e) => setFormData({ ...formData, targetHours: e.target.value })}
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
               />
             </div>
 
@@ -582,7 +582,7 @@ export function Learnings() {
                 min="0"
                 value={formData.completedHours}
                 onChange={(e) => setFormData({ ...formData, completedHours: e.target.value })}
-                className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
               />
             </div>
           </div>
@@ -596,7 +596,7 @@ export function Learnings() {
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               placeholder="Notes or key concepts..."
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
         </form>
@@ -664,7 +664,7 @@ export function Learnings() {
               step="0.5"
               value={additionalHours}
               onChange={(e) => setAdditionalHours(e.target.value)}
-              className="w-full text-sm px-3.5 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-sm px-3.5 py-2 neu-input text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700"
             />
           </div>
         </div>

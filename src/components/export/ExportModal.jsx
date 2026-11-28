@@ -111,7 +111,7 @@ export function ExportModal({
               className={`p-3 rounded-xl border text-left flex flex-col justify-between transition cursor-pointer ${
                 scope === 'filtered'
                   ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
-                  : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-800'
+                  : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 neu-input'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -133,7 +133,7 @@ export function ExportModal({
               className={`p-3 rounded-xl border text-left flex flex-col justify-between transition cursor-pointer ${
                 scope === 'all'
                   ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
-                  : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-800'
+                  : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 neu-input'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -167,7 +167,7 @@ export function ExportModal({
                   className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition ${
                     isSelected
                       ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-800'
+                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 neu-input'
                   }`}
                 >
                   <div className={`p-2 rounded-lg border ${f.color} shrink-0`}>
